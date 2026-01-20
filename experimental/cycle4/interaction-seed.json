@@ -1,0 +1,189 @@
+{
+  "seeds": {
+    "morphing_actions": [
+      {
+        "action": "delete",
+        "seeds": [42, 99, 156, 220, 334],
+        "icon_mapping": {
+          "42": "trash",
+          "99": "x-mark",
+          "156": "arrow-left",
+          "220": "square",
+          "334": "circle"
+        }
+      },
+      {
+        "action": "edit",
+        "seeds": [123, 456, 789],
+        "icon_mapping": {
+          "123": "pencil",
+          "456": "wrench",
+          "789": "gear"
+        }
+      },
+      {
+        "action": "save",
+        "seeds": [111, 222, 333],
+        "icon_mapping": {
+          "111": "floppy",
+          "222": "check",
+          "333": "arrow-up"
+        }
+      },
+      {
+        "action": "cancel",
+        "seeds": [444, 555, 666],
+        "icon_mapping": {
+          "444": "cross",
+          "555": "x-circle",
+          "666": "arrow-back"
+        }
+      }
+    ],
+    "delayed_confirmation": [
+      {
+        "action": "delete_task",
+        "seeds": [
+          { "seed": 42, "delay_seconds": 3 },
+          { "seed": 123, "delay_seconds": 1 },
+          { "seed": 999, "delay_seconds": 5 },
+          { "seed": 777, "delay_seconds": 2 },
+          { "seed": 888, "delay_seconds": 4 }
+        ]
+      },
+      {
+        "action": "archive_task",
+        "seeds": [
+          { "seed": 200, "delay_seconds": 2 },
+          { "seed": 300, "delay_seconds": 4 },
+          { "seed": 400, "delay_seconds": 1 }
+        ]
+      }
+    ],
+    "input_labyrinth": [
+      {
+        "form": "new_task",
+        "base_fields": ["title", "description", "priority", "dueDate", "tags"],
+        "shuffled_orders": [
+          {
+            "seed": 100,
+            "order": ["title", "description", "priority", "dueDate", "tags"]
+          },
+          {
+            "seed": 200,
+            "order": ["priority", "tags", "dueDate", "title", "description"]
+          },
+          {
+            "seed": 300,
+            "order": ["dueDate", "title", "tags", "description", "priority"]
+          },
+          {
+            "seed": 400,
+            "order": ["tags", "priority", "description", "title", "dueDate"]
+          },
+          {
+            "seed": 500,
+            "order": ["description", "dueDate", "tags", "priority", "title"]
+          }
+        ]
+      },
+      {
+        "form": "edit_task",
+        "base_fields": ["title", "description", "priority", "dueDate", "tags"],
+        "shuffled_orders": [
+          {
+            "seed": 150,
+            "order": ["priority", "title", "dueDate", "description", "tags"]
+          },
+          {
+            "seed": 250,
+            "order": ["tags", "description", "title", "priority", "dueDate"]
+          }
+        ]
+      }
+    ]
+  },
+  "session_examples": [
+    {
+      "session_id": "session-001",
+      "user_id": "user-123",
+      "created_at": "2026-01-21T00:00:00Z",
+      "seeds": {
+        "morphing_actions": { "delete": 42, "edit": 123, "save": 111, "cancel": 444 },
+        "input_labyrinth": { "new_task": 100, "edit_task": 150 }
+      },
+      "interaction_log": [
+        {
+          "timestamp": "2026-01-21T00:01:00Z",
+          "action": "view_task_list",
+          "details": {
+            "delete_icon": "trash",
+            "edit_icon": "pencil"
+          }
+        },
+        {
+          "timestamp": "2026-01-21T00:02:00Z",
+          "action": "click_delete",
+          "details": {
+            "task_id": "task-001",
+            "seed": 42,
+            "delay_seconds": 3,
+            "icon": "trash"
+          }
+        },
+        {
+          "timestamp": "2026-01-21T00:02:03Z",
+          "action": "delete_confirmed",
+          "details": {
+            "task_id": "task-001"
+          }
+        },
+        {
+          "timestamp": "2026-01-21T00:03:00Z",
+          "action": "open_new_task_form",
+          "details": {
+            "seed": 100,
+            "field_order": ["title", "description", "priority", "dueDate", "tags"]
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session-002",
+      "user_id": "user-123",
+      "created_at": "2026-01-21T01:00:00Z",
+      "seeds": {
+        "morphing_actions": { "delete": 99, "edit": 456, "save": 222, "cancel": 555 },
+        "input_labyrinth": { "new_task": 200, "edit_task": 250 }
+      },
+      "interaction_log": [
+        {
+          "timestamp": "2026-01-21T01:01:00Z",
+          "action": "view_task_list",
+          "details": {
+            "delete_icon": "x-mark",
+            "edit_icon": "wrench"
+          }
+        },
+        {
+          "timestamp": "2026-01-21T01:02:00Z",
+          "action": "click_delete",
+          "details": {
+            "task_id": "task-002",
+            "seed": 123,
+            "delay_seconds": 1,
+            "icon": "x-mark"
+          }
+        },
+        {
+          "timestamp": "2026-01-21T01:02:00.5Z",
+          "action": "delete_cancelled",
+          "details": {
+            "task_id": "task-002",
+            "reason": "user_cancel"
+          }
+        }
+      ]
+    }
+  ]
+}

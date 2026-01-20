@@ -1,0 +1,146 @@
+{
+  "tags": [
+    "Work",
+    "Personal",
+    "Health",
+    "Finance",
+    "Learning",
+    "Social",
+    "Shopping",
+    "Home"
+  ],
+  "tasks": [
+    {
+      "id": "task-001",
+      "title": "Prepare presentation for client meeting",
+      "description": "Create slides and practice presentation",
+      "status": "todo",
+      "priority": "high",
+      "tags": ["Work"],
+      "auto_tags": ["Finance", "Social"],
+      "created_at": "2026-01-20T09:00:00Z",
+      "updated_at": "2026-01-20T09:00:00Z"
+    },
+    {
+      "id": "task-002",
+      "title": "Buy groceries for the week",
+      "description": "Milk, bread, eggs, vegetables",
+      "status": "todo",
+      "priority": "medium",
+      "tags": ["Shopping"],
+      "auto_tags": ["Home", "Health"],
+      "created_at": "2026-01-20T10:30:00Z",
+      "updated_at": "2026-01-20T10:30:00Z"
+    },
+    {
+      "id": "task-003",
+      "title": "Review project documentation",
+      "description": "Read and comment on the updated docs",
+      "status": "in-progress",
+      "priority": "high",
+      "tags": ["Work"],
+      "auto_tags": ["Learning"],
+      "created_at": "2026-01-20T11:00:00Z",
+      "updated_at": "2026-01-21T00:00:00Z"
+    },
+    {
+      "id": "task-004",
+      "title": "Schedule dentist appointment",
+      "description": "Call the clinic and book a slot",
+      "status": "todo",
+      "priority": "low",
+      "tags": ["Health"],
+      "auto_tags": ["Personal"],
+      "created_at": "2026-01-20T14:00:00Z",
+      "updated_at": "2026-01-20T14:00:00Z"
+    },
+    {
+      "id": "task-005",
+      "title": "Pay monthly bills",
+      "description": "Electricity, water, internet",
+      "status": "done",
+      "priority": "high",
+      "tags": ["Finance"],
+      "auto_tags": ["Home"],
+      "created_at": "2026-01-19T08:00:00Z",
+      "updated_at": "2026-01-20T16:00:00Z"
+    },
+    {
+      "id": "task-006",
+      "title": "Call mom about weekend plans",
+      "description": "Discuss what we're doing this Saturday",
+      "status": "todo",
+      "priority": "medium",
+      "tags": ["Social"],
+      "auto_tags": ["Personal"],
+      "created_at": "2026-01-20T17:00:00Z",
+      "updated_at": "2026-01-20T17:00:00Z"
+    },
+    {
+      "id": "task-007",
+      "title": "Fused: Review documentation and Prepare presentation",
+      "description": "Combined task from task-002 and task-003",
+      "status": "todo",
+      "priority": "high",
+      "tags": ["Work", "Learning"],
+      "merged_from": ["task-002", "task-003"],
+      "created_at": "2026-01-21T09:00:00Z",
+      "updated_at": "2026-01-21T09:00:00Z"
+    },
+    {
+      "id": "task-002-archived",
+      "title": "Review project documentation",
+      "description": "Read and comment on the updated docs",
+      "status": "in-progress",
+      "priority": "high",
+      "tags": ["Work"],
+      "archived": true,
+      "created_at": "2026-01-20T11:00:00Z",
+      "updated_at": "2026-01-21T00:00:00Z"
+    },
+    {
+      "id": "task-003-archived",
+      "title": "Prepare presentation for client meeting",
+      "description": "Create slides and practice presentation",
+      "status": "todo",
+      "priority": "high",
+      "tags": ["Work"],
+      "archived": true,
+      "created_at": "2026-01-20T09:00:00Z",
+      "updated_at": "2026-01-20T09:00:00Z"
+    }
+  ],
+  "roulette_logs": [
+    {
+      "id": "roulette-001",
+      "timestamp": "2026-01-20T16:05:00Z",
+      "completed_task_id": "task-005",
+      "affected_tasks": [
+        {
+          "task_id": "task-001",
+          "old_priority": "high",
+          "new_priority": "low"
+        },
+        {
+          "task_id": "task-004",
+          "old_priority": "low",
+          "new_priority": "high"
+        }
+      ],
+      "seed": 12345
+    },
+    {
+      "id": "roulette-002",
+      "timestamp": "2026-01-21T08:30:00Z",
+      "completed_task_id": "task-007",
+      "affected_tasks": [
+        {
+          "task_id": "task-006",
+          "old_priority": "medium",
+          "new_priority": "low"
+        }
+      ],
+      "seed": 67890
+    }
+  ]
+}
